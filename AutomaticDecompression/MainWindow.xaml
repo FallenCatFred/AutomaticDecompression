@@ -1,0 +1,58 @@
+﻿<Window x:Class="AutomaticDecompression.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="自動解壓（RAR/ZIP）" Height="680" Width="980"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 路徑與操作列 -->
+        <StackPanel Orientation="Horizontal">
+            <TextBlock VerticalAlignment="Center" Text="根資料夾：" Margin="0,0,4,0"/>
+            <TextBox x:Name="txtRoot" Width="560" MinHeight="28" Margin="0,0,8,0"/>
+            <Button x:Name="btnBrowse" Content="瀏覽…" MinWidth="90" MinHeight="28" Click="btnBrowse_Click" Margin="0,0,8,0"/>
+            <Button x:Name="btnScan" Content="掃描" MinWidth="90" MinHeight="28" Click="btnScan_Click" Margin="0,0,8,0"/>
+            <Button x:Name="btnExtract" Content="全部解壓" MinWidth="110" MinHeight="28" Click="btnExtract_Click" IsEnabled="False"/>
+        </StackPanel>
+
+        <!-- 編碼（只用這個來保證檔名正確） -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,10">
+            <TextBlock VerticalAlignment="Center" Text="檔名編碼：" Margin="0,0,8,0"/>
+            <ComboBox x:Name="cbEncoding" Width="260" SelectedIndex="0" Margin="0,0,12,0" ToolTip="若不確定，選 Auto">
+                <ComboBoxItem Content="Auto (自動偵測)" Tag="auto" />
+                <ComboBoxItem Content="Big5 (繁中/CP950)" Tag="950" />
+                <ComboBoxItem Content="GBK (簡中/CP936)" Tag="936" />
+                <ComboBoxItem Content="Shift-JIS (日文/CP932)" Tag="932" />
+                <ComboBoxItem Content="Korean (CP949)" Tag="949" />
+                <ComboBoxItem Content="UTF-8" Tag="utf8" />
+            </ComboBox>
+        </StackPanel>
+
+        <!-- 清單 -->
+        <DataGrid x:Name="dg" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                  HeadersVisibility="All" GridLinesVisibility="All">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="資料夾" Binding="{Binding FolderName}" Width="2*"/>
+                <DataGridTextColumn Header="完整路徑" Binding="{Binding FolderPath}" Width="3*"/>
+                <DataGridTextColumn Header="檔案數" Binding="{Binding ArchiveCount}" Width="80"/>
+                <DataGridTextColumn Header="狀態" Binding="{Binding Status}" Width="160"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- 進度列 -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
+            <ProgressBar x:Name="pb" Height="18" Minimum="0" Maximum="100" Width="720" Margin="0,0,8,0"/>
+            <TextBlock Text="進度：" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            <TextBlock x:Name="txtProgress" Width="100" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- 狀態列 -->
+        <TextBlock x:Name="lblStatus" Grid.Row="4" Margin="0,8,0,0" Foreground="#0B69A3" TextWrapping="Wrap"/>
+    </Grid>
+</Window>
